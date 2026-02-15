@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 207 60% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 60% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 60% 20%;
+
+    --primary: 205 70% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 34 72% 51%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 207 15% 46%;
+
+    --accent: 205 70% 95%;
+    --accent-foreground: 205 70% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 205 70% 39%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 205 70% 39%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 205 70% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(205 70% 39%) 0%, hsl(205 70% 30%) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(34 72% 51%) 0%, hsl(34 72% 42%) 100%);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(160deg, hsl(205 70% 39%) 0%, hsl(205 80% 25%) 60%, hsl(34 72% 40%) 100%);
+  }
+}
+
+@layer base {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    max-width: none; /* Overrides the 1280px limit */
+    text-align: left; /* Fixes centered text */
+  }
+}
+
+/* --- FORCE OVERRIDE --- */
+/* This forces the browser to ignore the default Vite restrictions */
+
+html, body {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important; /* Prevents horizontal scrollbar */
+}
+
+#root {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important; /* Kills the 1280px limit */
+  text-align: left !important; /* Resets center alignment */
+  display: flex !important;
+  flex-direction: column !important;
+}
